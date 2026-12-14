@@ -1,5 +1,5 @@
 
-FROM node:18
+FROM node:26.15.0
 
 LABEL authors="colbydobson"
 
@@ -7,7 +7,7 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install
+RUN npm ci --omit=dev
 
 COPY . .
 
