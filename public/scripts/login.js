@@ -187,7 +187,7 @@ window.addEventListener("load", async () => {
         const button = document.createElement("div");
         button.className = "google-" + mode;
         login.append(button);
-        google.accounts.id.renderButton(button, {theme, size: "large", shape: "pill"});
+        google.accounts.id.renderButton(button, {theme, size: "large", shape: "pill", width: "210"});
     }
 
     document
