@@ -77,6 +77,9 @@ app.use((req, res, next) => {
 app.use(routes);
 
 app.use((req, res, next) => {
+    if (req.method === "GET" && !req.path.startsWith("/api/")) {
+        return res.status(404).sendFile(env.getPathTo("views/404.html"));
+    }
     const err = new Error("Page Not Found: " + req.url);
     err.code = 404;
     next(err);

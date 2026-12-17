@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1029">
+<base href="/">
+<script src="theme.js?v=live1"></script>
+<title>Page not found | Colby Dobson</title>
+<link rel="icon" href="assets/cd.svg">
+<link rel="stylesheet" href="style.css?v=live1">
+<link rel="stylesheet" href="404.css">
+<script defer src="sprites.js?v=projects4"></script>
+<script defer src="tool.js?v=live1"></script>
+</head>
+<body class="lost-page">
+<div class="lost-shell wrap">
+<nav aria-label="Main">
+<a class="logo" href="/" aria-label="Colby Dobson home"><img src="assets/cd.svg" alt=""></a>
+<label class="switch">
+<input type="checkbox" role="switch" id="time" aria-label="Dark mode">
+<span class="track" aria-hidden="true">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+<svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+</span>
+</label>
+</nav>
+<main class="lost-main">
+<div class="lost-art" aria-hidden="true">
+<canvas id="lost-saturn" width="180" height="85"></canvas>
+<div class="lost-coordinates"><span>Colby Dobson</span><span>404</span></div>
+</div>
+<div class="lost-copy">
+<p class="lost-label">Error 404</p>
+<h1>Page not found<span>.</span></h1>
+<p>This page seems to have drifted out of orbit. Head back home or explore the selected projects.</p>
+<div class="lost-actions">
+<a class="primary" href="/">Back to home <span aria-hidden="true">↗</span></a>
+<a href="/#projects">Selected projects <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</main>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const canvas = document.getElementById('lost-saturn')
+  const draw = () => window.drawSprite(canvas, 0, document.documentElement.dataset.theme === 'light')
+  draw()
+  new MutationObserver(draw).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']})
+})
+</script>
+</body>
+</html>

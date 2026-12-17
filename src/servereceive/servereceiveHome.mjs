@@ -1,7 +1,11 @@
+import {metadata} from "../portfolio/render.mjs";
+
 const get = (req, res) => {
     res.render("servereceiveHome", {
-        script: "/scripts/servereceiveHome.js",
-        style: "/styles/servereceive.css",
+        layout: "tracker",
+        page: "Home",
+        home: true,
+        metadata: metadata("/servereceive"),
         title: "Serve Receive Tracker",
         loginRequired: "true"
     });

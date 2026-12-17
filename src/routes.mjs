@@ -1,5 +1,5 @@
+import {metadata, paths, renderHome, sitemap} from "./portfolio/render.mjs";
 import express from "express";
-import colbytdobsonHome from "./home/colbytdobsonHome.mjs";
 import servereceiveHome from "./servereceive/servereceiveHome.mjs";
 import authAPIHandler from "./auth/authAPIHandler.mjs";
 import servereceiveTeam from "./servereceive/servereceiveTeam.mjs";
@@ -8,14 +8,19 @@ import servereceiveStats from "./servereceive/servereceiveStats.mjs";
 import servereceiveAPIHandler from "./servereceive/servereceiveAPIHandler.mjs";
 import shortcuts from "./shortcuts.mjs";
 import colbytdobsonResume from "./home/colbytdobsonResume.mjs";
-import questionablecocktailsAbout from "./questionablecocktails/questionablecocktailsAbout.mjs";
-import questionablecocktailsHome from "./questionablecocktails/questionablecocktailsHome.mjs";
 import questionablecocktailsAPIHandler from "./questionablecocktails/questionablecocktailsAPIHandler.mjs";
 import colbytdobsonUber from "./home/colbytdobsonUber.mjs";
 
 const router = express.Router();
 
-router.get("/", colbytdobsonHome.get);
+router.get("/", (req, res) => res.send(renderHome()));
+router.get("/index.html", (req, res) => res.redirect(301, "/"));
+router.get("/projects/:slug", (req, res, next) => {
+    const path = "/projects/" + req.params.slug;
+    if (!paths.includes(path)) return next();
+    res.send(renderHome(path));
+});
+router.get("/sitemap.xml", (req, res) => res.type("application/xml").send(sitemap));
 router.get("/resume", colbytdobsonResume.get);
 router.get("/uber", colbytdobsonUber.get);
 router.get("/sr", shortcuts.servereceive);
@@ -27,8 +32,12 @@ router.get("/servereceive", servereceiveHome.get);
 router.get("/servereceive/:teamName/stats", servereceiveStats.get);
 router.get("/servereceive/:teamName", servereceiveTeam.get);
 router.get("/servereceive/:teamName/:sessionName", servereceiveSession.get);
-router.get("/questionablecocktails", questionablecocktailsHome.get);
-router.get("/questionablecocktails/about", questionablecocktailsAbout.get);
+router.get("/questionablecocktails", (req, res) => res.render("cocktails", {
+    layout: false, metadata: metadata("/questionablecocktails")
+}));
+router.get("/questionablecocktails/about", (req, res) => res.render("questionablecocktailsAbout", {
+    layout: "cocktails-about", metadata: metadata("/questionablecocktails/about")
+}));
 router.all("/api/auth/*path", authAPIHandler);
 router.all("/api/servereceive/*path", servereceiveAPIHandler);
 router.all("/api/questionablecocktails/*path", questionablecocktailsAPIHandler);

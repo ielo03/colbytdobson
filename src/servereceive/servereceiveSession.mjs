@@ -1,8 +1,9 @@
 import {getSessionId, getTeamId} from "../utils/dbUtils.mjs";
 
 const get = async (req, res) => {
-    const teamName = decodeURIComponent(req.params.teamName);
-    const sessionName = decodeURIComponent(req.params.sessionName);
+    if (!req.user?.userId) return res.redirect("/servereceive");
+    const teamName = req.params.teamName;
+    const sessionName = req.params.sessionName;
 
     const teamId = await getTeamId(req.user.userId, teamName)
     if (teamId === -1) {
@@ -15,8 +16,8 @@ const get = async (req, res) => {
     }
 
     return res.render("servereceiveSession", {
-        script: "/scripts/servereceiveSession.js",
-        style: "/styles/servereceive.css",
+        layout: "tracker",
+        page: "Session",
         title: `Record ${sessionName}`,
         loginRequired: "true",
         teamId: teamId,

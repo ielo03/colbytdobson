@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e20">
+{{#if home}}{{{metadata}}}{{else}}<title>{{title}} · Colby Dobson</title><meta name="robots" content="noindex">{{/if}}
+<link rel="icon" href="assets/cd.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="styles/servereceive.css">
+<link rel="stylesheet" href="tracker.css">
+<script src="theme.js"></script>
+<script src="scripts/base.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="scripts/login.js"></script>
+<script src="scripts/loginRequired.js"></script>
+<script src="scripts/servereceive{{page}}.js"></script>
+<script defer src="sprites.js"></script>
+<script defer src="tool.js"></script>
+</head>
+<body class="tracker-page">
+<main class="wrap">
+  {{#unless home}}<a class="back" href="/servereceive">← My teams</a>{{/unless}}
+  <div class="tracker-intro">
+    <div data-sprite="4" aria-hidden="true"></div>
+    <h1>Serve Receive Tracker<span>.</span></h1>
+    <p>Score each serve and pass, then compare players across practices.</p>
+    <div id="logout-div" style="display:none"><img id="profile" alt=""><button type="button">Sign out</button></div>
+  </div>
+  <div class="panel-card" id="placeholder">
+    <h2 id="placeholder-text">Sign in to see your teams</h2>
+    <p>Use the Google account you use for Serve Receive Tracker.</p>
+    <div id="login-div"></div>
+    <p id="login-help" hidden>Google sign-in didn’t load. <a href="/servereceive">Try again</a></p>
+  </div>
+  <div id="main" class="{{#if home}}teams-home{{/if}}">{{{body}}}</div>
+</main>
+<script>
+window.addEventListener('load',()=>{
+  if (!window.google?.accounts?.id) document.querySelector('#login-help').hidden=false
+})
+</script>
+</body>
+</html>

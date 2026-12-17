@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1029">
+<script src="theme.js?v=live1"></script>
+{{{metadata}}}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Colby Dobson","url":"https://colbytdobson.com/","jobTitle":"Software Engineer and Research Assistant","alumniOf":{"@type":"CollegeOrUniversity","name":"University of San Francisco"},"sameAs":["https://github.com/ielo03","https://www.linkedin.com/in/colbytdobson/"]}</script>
+<link rel="stylesheet" href="style.css?v=live1">
+<link rel="icon" href="assets/cd.svg">
+<script defer src="sprites.js?v=projects4"></script>
+<script defer src="bay.js?v=live1"></script>
+<script defer src="tool.js?v=live1"></script>
+<script defer src="main.js?v=research2"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+</svg>
+<header id="top">
+<div id="bay" role="img" aria-label="Pixel art of San Francisco and the Golden Gate Bridge at twilight">
+  <img class="twilight" width="1774" height="887" src="assets/twilight.webp" alt="" decoding="async">
+  <img class="daylight" width="1774" height="887" src="assets/daylight.webp" alt="" decoding="async">
+  <canvas id="stars" width="600" height="300" aria-hidden="true"></canvas>
+</div>
+<div class="wrap">
+<nav aria-label="Main">
+<a class="logo" href="#top" aria-label="Colby Dobson home"><img src="assets/cd.svg" alt=""></a>
+<a href="#featured">Featured</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+<label class="switch">
+<input type="checkbox" role="switch" id="time" aria-label="Dark mode">
+<span class="track" aria-hidden="true">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+<svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+</span>
+</label>
+</nav>
+<div class="intro">
+<div class="location"><svg><use href="#pin"/></svg>San Francisco, CA</div>
+<h1>Colby Dobson<span>.</span></h1>
+<p>I’m a software engineer and researcher focused on machine learning and embedded systems.</p>
+<div class="actions"><a class="primary" href="#projects">View projects <svg><use href="#down"/></svg></a><a href="assets/colby-dobson-resume.pdf" target="_blank" rel="noopener">Résumé <svg><use href="#arrow"/></svg></a></div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section id="featured">
+<div class="heading"><h2>Featured</h2></div>
+<div class="grid">
+{{#each featured}}
+<a class="card tool" href="{{url}}">
+  {{> scene}}
+  <span class="copy"><span class="title">{{name}}</span><span class="summary">{{summary}}</span><span class="launch">{{label}} {{> arrow}}</span></span>
+</a>
+{{/each}}
+</div>
+</section>
+<section id="projects">
+<div class="heading"><h2>Selected projects</h2><a href="https://github.com/ielo03">GitHub <svg><use href="#arrow"/></svg></a></div>
+<div class="grid">
+{{#each projects}}
+<a class="card" href="/projects/{{slug}}" data-project="{{slug}}" aria-haspopup="dialog">
+  {{> scene}}
+  <span class="copy"><span class="tag">{{tag}}</span><span class="title">{{name}}{{> arrow}}</span><span class="summary">{{summary}}</span></span>
+</a>
+{{/each}}
+</div>
+</section>
+<section id="about">
+<img src="assets/headshot.webp" loading="lazy" decoding="async" alt="Colby Dobson" width="400" height="400">
+<div><h2>About me</h2>
+<p>I’m a research assistant on a team developing a foundation model for astronomical surveys. Our goal is to estimate redshift and flag rare objects as new observations come in. I run controlled experiments on NERSC’s Perlmutter supercomputer using millions of spectra to measure how individual changes to the model’s architecture affect its accuracy. I also train probes to study how well the model’s embeddings capture general properties of astronomical spectra.</p>
+<p>I enjoy low-level programming and figuring out what limits performance. For my arcade project, I tuned the Pico’s display driver for smooth, tear-free updates despite limited memory and no dedicated timing wire. What I enjoy most about optimization is understanding a system, whether it’s hardware or software, well enough to get more out of it.</p>
+<p>I earned my bachelor’s and master’s degrees in computer science at the University of San Francisco, with a graduate concentration in AI. I also tutored computer science students and served as a teaching assistant for cloud computing.</p>
+<p>Outside of engineering, I coached at Sláinte Volleyball Club and led USF’s men’s club volleyball team for three years as president and team captain.</p>
+</div></section>
+<footer id="contact">
+<h2>Get in touch</h2>
+<div class="email-row">
+<a class="email" href="mailto:colbytdobson@gmail.com">colbytdobson@gmail.com {{> arrow}}</a>
+<button class="copy-btn" data-copy="email" aria-label="Copy email address" title="Copy email address">{{> copy}}</button>
+<span role="status" class="feedback"></span>
+</div>
+<div class="links"><a href="https://www.linkedin.com/in/colbytdobson/">LinkedIn <svg><use href="#arrow"/></svg></a><a href="https://github.com/ielo03">GitHub <svg><use href="#arrow"/></svg></a><a href="#top">Back to top <svg style="transform:rotate(180deg)"><use href="#down"/></svg></a></div>
+</footer>
+</main>
+{{#each projects}}
+<dialog id="project-{{slug}}" aria-labelledby="title-{{slug}}">
+<button class="close" aria-label="Close project details">×</button>
+{{> scene}}
+<div class="copy">
+  <span class="tag">{{tag}}</span>
+  <h2 id="title-{{slug}}">{{name}}</h2>
+  <div class="tech" aria-label="Technologies and methods">{{#each tech}}<span>{{this}}</span>{{/each}}</div>
+  <ul>{{#each bullets}}<li>{{this}}</li>{{/each}}</ul>
+  <div class="project-actions">
+    {{#if url}}<a href="{{url}}">{{label}} {{> arrow}}</a>{{/if}}
+    <button class="copy-btn" data-copy="link">{{> copy}}Copy link</button>
+    <span role="status" class="feedback"></span>
+  </div>
+</div>
+</dialog>
+{{/each}}
+</body></html>

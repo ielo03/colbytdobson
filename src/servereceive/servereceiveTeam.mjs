@@ -1,7 +1,8 @@
 import {getTeamId} from "../utils/dbUtils.mjs";
 
 const get = async (req, res) => {
-    const teamName = decodeURIComponent(req.params.teamName);
+    if (!req.user?.userId) return res.redirect("/servereceive");
+    const teamName = req.params.teamName;
 
     const teamId = await getTeamId(req.user.userId, teamName)
 
@@ -10,8 +11,8 @@ const get = async (req, res) => {
     }
 
     return res.render("servereceiveTeam", {
-        script: "/scripts/servereceiveTeam.js",
-        style: "/styles/servereceive.css",
+        layout: "tracker",
+        page: "Team",
         title: `Manage ${teamName}`,
         loginRequired: "true",
         teamId: teamId,

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e20">
+<script src="theme.js"></script>
+<script defer src="sprites.js"></script>
+{{{metadata}}}
+  <link rel="icon" href="assets/cd.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tool.css">
+  <link rel="stylesheet" href="cocktails.css?v=stack">
+  <script src="tool.js" defer></script>
+  <script src="cocktails.js?v=stack" defer></script>
+</head>
+<body>
+  <main class="wrap qc-main">
+    <div class="qc-intro">
+      <div>
+        <h1>Questionable <span>Cocktails</span></h1>
+        <p>Start with what’s in your kitchen, pick a style, or leave it up to the bartender.</p>
+      </div>
+      <div class="qc-art" aria-hidden="true"><div data-sprite="5"></div></div>
+    </div>
+    <div class="qc-layout">
+      <form class="qc-panel qc-form" id="cocktail-form">
+        <h2>Mix a drink</h2>
+        <div>
+          <label for="ingredients">Ingredients on hand</label>
+          <textarea id="ingredients" name="ingredients" rows="4" maxlength="500" placeholder="e.g. gin, lime, tonic water" aria-describedby="ingredients-help"></textarea>
+          <div class="qc-field-note"><span id="ingredients-help">Separate ingredients with commas.</span><span id="ingredients-count" aria-hidden="true">0 / 500</span></div>
+        </div>
+        <div>
+          <label for="drink">Drink style</label>
+          <select id="drink" name="drink">
+            <option value="none">Unspecified</option>
+            <option value="aperol-spritz">Aperol Spritz</option>
+            <option value="bellini">Bellini</option>
+            <option value="black-russian">Black Russian</option>
+            <option value="bloody-mary">Bloody Mary</option>
+            <option value="caipirinha">Caipirinha</option>
+            <option value="cuba-libre">Cuba Libre</option>
+            <option value="cosmopolitan">Cosmopolitan</option>
+            <option value="daiquiri">Daiquiri</option>
+            <option value="dark-n-stormy">Dark 'n' Stormy</option>
+            <option value="espresso-martini">Espresso Martini</option>
+            <option value="french-75">French 75</option>
+            <option value="gin-and-tonic">Gin and Tonic</option>
+            <option value="hemingway-daiquiri">Hemingway Daiquiri</option>
+            <option value="irish-coffee">Irish Coffee</option>
+            <option value="long-island-iced-tea">Long Island Iced Tea</option>
+            <option value="mai-tai">Mai Tai</option>
+            <option value="manhattan">Manhattan</option>
+            <option value="margarita">Margarita</option>
+            <option value="martini">Martini</option>
+            <option value="mint-julep">Mint Julep</option>
+            <option value="mojito">Mojito</option>
+            <option value="moscow-mule">Moscow Mule</option>
+            <option value="negroni">Negroni</option>
+            <option value="old-fashioned">Old Fashioned</option>
+            <option value="paloma">Paloma</option>
+            <option value="pina-colada">Piña Colada</option>
+            <option value="pisco-sour">Pisco Sour</option>
+            <option value="rum-punch">Rum Punch</option>
+            <option value="sazerac">Sazerac</option>
+            <option value="sidecar">Sidecar</option>
+            <option value="tequila-sunrise">Tequila Sunrise</option>
+            <option value="tom-collins">Tom Collins</option>
+            <option value="vesper-martini">Vesper Martini</option>
+            <option value="whiskey-sour">Whiskey Sour</option>
+            <option value="white-russian">White Russian</option>
+          </select>
+        </div>
+        <button type="submit" class="primary qc-submit">Concoct <span aria-hidden="true">↓</span></button>
+        <noscript><p>Enable JavaScript to generate a recipe.</p></noscript>
+      </form>
+      <div class="qc-panel qc-result" aria-busy="false" hidden>
+        <p id="cocktail-status" class="tag" role="status">Recipe</p>
+        <div id="cocktail-recipe"></div>
+      </div>
+    </div>
+    <div class="qc-footer">
+      <p>By Colby Dobson and Max Villarreal-Blozis</p>
+      <a href="/questionablecocktails/about">About Questionable Cocktails →</a>
+    </div>
+  </main>
+</body>
+</html>
