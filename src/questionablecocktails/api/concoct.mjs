@@ -5,9 +5,9 @@ import env from "../../../environment.mjs";
 const genAI = new GoogleGenerativeAI(env.genai.geminiAPIKey);
 
 // Define the model
-const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite", temperature: 0.9, top_p: 0.85 });
+const model = genAI.getGenerativeModel({ model: "gemini-3.1-flash-lite", temperature: 0.9, top_p: 0.85 });
 
-const post = async (req, res) => {
+export const createConcoctHandler = (client = model) => async (req, res) => {
     const data = req.body;
     const ingredients = data.ingredients || '';
     const drink = data.drink || '';
@@ -19,7 +19,7 @@ const post = async (req, res) => {
     }
 
     try {
-        const cocktails = await generateCocktails(ingredients, drink);
+        const cocktails = await generateCocktails(ingredients, drink, client);
         return res.status(200).json({recipe: cocktails});
     } catch (error) {
         console.error(`Questionable Cocktails failed: ${error.message}`);
@@ -30,9 +30,7 @@ const post = async (req, res) => {
     }
 };
 
-export default {
-    post
-}
+export default { post: createConcoctHandler() }
 
 const cocktailPrompts = [
     "Create a cocktail that tells a story through its flavors and presentation.",
@@ -80,7 +78,7 @@ const cocktailPrompts = [
 ];
 
 // Function to generate cocktails
-export async function generateCocktails(ingredients, drinkType) {
+export async function generateCocktails(ingredients, drinkType, client = model) {
     let prompt;
 
     if (ingredients && ingredients.length) {
@@ -123,7 +121,7 @@ Format your response to be HTML-friendly, NOT the full html document, with the f
     }
 
     try {
-        const result = await model.generateContent(prompt);
+        const result = await client.generateContent(prompt);
         const response = await result.response;
         let text = response.text();
         if (text.startsWith('```html\n')) {
