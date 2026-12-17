@@ -7,7 +7,10 @@
 .tracker-intro p,.muted-text,#placeholder p,.stat-label{color:var(--muted);line-height:1.55}
 #logout-div{align-items:center;gap:10px;margin-top:16px}
 #profile{width:32px;height:32px;border-radius:50%}
-#login-div{margin-top:20px;min-height:42px;color-scheme:light}
+#login-div{margin-top:20px;min-height:42px;color-scheme:light;position:relative}
+#login-div .google-dark{position:absolute;inset:0}
+#login-div > div{transition:opacity var(--fade),visibility var(--fade)}
+[data-theme=light] .google-dark,[data-theme=dark] .google-light{opacity:0;visibility:hidden;pointer-events:none}
 #placeholder p{margin-top:10px}
 #main,.teams-home>h1,.teams-home>.muted-text,.teams-home>br,#teams br{display:none}
 .tracker-page h2{font-size:clamp(21px,2.5vw,30px)}

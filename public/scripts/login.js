@@ -180,10 +180,15 @@ window.addEventListener("load", async () => {
         callback: handleCredentialResponse,
     });
 
-    google.accounts.id.renderButton(
-        document.getElementById("login-div"),
-        {theme: "filled_black", size: "large", shape: "pill"}
-    );
+    const login = document.getElementById("login-div");
+    const variants = {dark: "filled_black"};
+    if (login.closest(".tracker-page")) variants.light = "outline";
+    for (const [mode, theme] of Object.entries(variants)) {
+        const button = document.createElement("div");
+        button.className = "google-" + mode;
+        login.append(button);
+        google.accounts.id.renderButton(button, {theme, size: "large", shape: "pill"});
+    }
 
     document
         .getElementById("logout-div")
