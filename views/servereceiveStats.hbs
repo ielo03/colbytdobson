@@ -1,62 +1,53 @@
-<div id="servereceiveStatsPage" data-team-name="{{teamName}}" data-team-id="{{teamId}}">
-    <div class="page-header">
-        <div>
-            <h1>{{title}}</h1>
-            <p class="muted-text">Filter sessions to recalculate team and player serve receive stats.</p>
-        </div>
-        <a class="purple-button" href="/servereceive/{{teamName}}">Back To Team</a>
+<div id="servereceiveStatsPage" data-team-name="{{teamName}}" data-team-path="{{teamPath}}">
+  <div class="stat-head">
+    <h1>{{teamName}} <span>stats</span></h1>
+    <a href="{{teamPath}}" class="back">← Team</a>
+    <button type="button" id="refreshStatsButton">Refresh</button>
+  </div>
+  <p id="statsStatus" role="status">Loading sessions…</p>
+  <div id="statsContent" hidden>
+    <div class="scope">
+      <label>Focus<select id="focusPlayer"></select></label>
+      <label>Compare with<select id="comparePlayer"></select></label>
+      <label>Sessions<select id="period">
+        <option value="all">All sessions</option><option value="5">Last 5</option>
+        <option value="10">Last 10</option><option value="custom">Custom</option>
+      </select></label>
     </div>
-
-    <section class="panel-card">
-        <div class="section-header">
-            <h2>Sessions Included</h2>
-            <button id="refreshStatsButton" type="button">Refresh Stats</button>
-        </div>
-        <div id="statsSessions" class="checkbox-grid"></div>
-    </section>
-
-    <div class="servereceive-grid stats-summary-grid" id="overallStats"></div>
-
-    <section class="panel-card">
-        <div class="section-header">
-            <h2>Player Breakdown</h2>
-            <span id="statsPlayerCount" class="pill-label"></span>
-        </div>
-        <div class="table-wrapper">
-            <table class="custom-table" id="statsPlayersTable">
-                <thead>
-                <tr>
-                    <th>Player</th>
-                    <th>Average Pass Rating</th>
-                    <th>Total Passes</th>
-                    <th>Average Serve Rating</th>
-                    <th>Total Serves</th>
-                    <th>Missed Serves</th>
-                </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-        </div>
-    </section>
-
-    <section class="panel-card">
-        <div class="section-header">
-            <h2>Session Breakdown</h2>
-            <span id="statsSessionCount" class="pill-label"></span>
-        </div>
-        <div class="table-wrapper">
-            <table class="custom-table" id="statsSessionsTable">
-                <thead>
-                <tr>
-                    <th>Session</th>
-                    <th>Total Reps</th>
-                    <th>Average Pass Rating</th>
-                    <th>Average Serve Rating</th>
-                    <th>Missed Serves</th>
-                </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-        </div>
-    </section>
+    <details id="chooseSessions">
+      <summary id="selectionCount"></summary>
+      <div class="scope-actions"><button id="pickAll">Select all</button><button id="pickNone">Clear</button></div>
+      <div id="statsSessions"></div>
+    </details>
+    <p id="statsEmpty" role="status" hidden></p>
+    <div id="report">
+      <div id="overallStats"></div>
+      <div class="stat-panels">
+        <section class="panel-card trend">
+          <div class="stat-head"><h2>Session trends</h2><select id="metric" aria-label="Chart metric"></select></div>
+          <div id="legend"></div>
+          <div id="plot"></div>
+          <div class="scrub">
+            <button id="prevPoint" aria-label="Previous session">←</button>
+            <div id="point" aria-live="polite"></div>
+            <button id="nextPoint" aria-label="Next session">→</button>
+          </div>
+          <p id="chartNote"></p>
+        </section>
+        <section class="panel-card">
+          <h2>Rating mix</h2>
+          <div id="distribution"></div>
+        </section>
+      </div>
+      <section class="panel-card">
+        <div class="stat-head"><h2>Players</h2><button id="playerExport">Export CSV</button></div>
+        <p class="stat-note">Choose a player to see their trends. Select a column to sort.</p>
+        <div class="table-wrapper"><table id="statsPlayersTable" aria-label="Players in selected sessions"></table></div>
+      </section>
+      <section class="panel-card">
+        <div class="stat-head"><h2 id="sessionHeading">Sessions</h2><button id="sessionExport">Export CSV</button></div>
+        <div class="table-wrapper"><table id="statsSessionsTable" aria-labelledby="sessionHeading"></table></div>
+      </section>
+    </div>
+  </div>
 </div>

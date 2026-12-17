@@ -4,77 +4,84 @@
     data-team-id="{{teamId}}"
     data-session-name="{{sessionName}}"
     data-session-id="{{sessionId}}">
-    <div class="page-header">
+    <div class="page-header recording-heading">
         <div>
-            <h1>{{title}}</h1>
-            <p class="muted-text">Select the server, optionally mark a missed serve, then select the passer and pass rating.</p>
+            <p class="record-eyebrow">SESSION</p>
+            <h1>{{sessionName}}</h1>
         </div>
-        <a class="purple-button" href="/servereceive/{{teamName}}">Back To Team</a>
+        <div class="session-links">
+            <a href="{{teamPath}}">Team</a>
+            <a href="{{teamPath}}/stats">Stats ↗</a>
+        </div>
     </div>
 
-    <section class="panel-card">
-        <div class="section-header">
-            <h2>Player Filters</h2>
+    <section class="panel-card recording-panel" aria-labelledby="recordHeading" aria-describedby="recordShortcuts" tabindex="0">
+        <div class="record-panel-heading">
+            <h2 id="recordHeading">Record a rep</h2>
+            <details id="recordFilters" class="record-filters">
+                <summary>Player filters</summary>
+                <div class="record-filter-menu">
+                    <button type="button" id="editAbsentPlayersButton" class="secondary-button">
+                        Attendance <span id="absentFilterSummary">0 out</span>
+                    </button>
+                    <button type="button" id="editServerFilterButton" class="secondary-button">
+                        Servers <span id="serverFilterSummary">-</span>
+                    </button>
+                    <button type="button" id="editPasserFilterButton" class="secondary-button">
+                        Receivers <span id="passerFilterSummary">-</span>
+                    </button>
+                </div>
+            </details>
         </div>
-        <div class="action-row-buttons filter-button-row">
-            <button type="button" id="editAbsentPlayersButton" class="secondary-button">Players Not Here</button>
-            <button type="button" id="editServerFilterButton" class="secondary-button">Edit Servers</button>
-            <button type="button" id="editPasserFilterButton" class="secondary-button">Edit Receivers</button>
-        </div>
-        <div class="filter-summary-grid">
-            <div class="derived-rating" id="absentFilterSummary">Not here: 0</div>
-            <div class="derived-rating" id="serverFilterSummary">Servers shown: -</div>
-            <div class="derived-rating" id="passerFilterSummary">Receivers shown: -</div>
-        </div>
-    </section>
-
-    <section class="panel-card">
-        <div class="record-flow">
-            <div class="record-step">
-                <h2>1. Server</h2>
-                <div id="serverOptions" class="chip-grid"></div>
+        <fieldset id="recordSelection" class="record-flow" disabled>
+            <div class="record-players">
+                <div class="record-step">
+                    <h3 id="serverLabel">Server</h3>
+                    <div id="serverOptions" class="chip-grid" role="group" aria-labelledby="serverLabel"></div>
+                </div>
+                <div class="record-step">
+                    <h3 id="passerLabel">Receiver</h3>
+                    <div id="passerOptions" class="chip-grid" role="group" aria-labelledby="passerLabel"></div>
+                </div>
             </div>
-
-            <div class="record-step">
-                <div class="toggle-row">
-                    <h2>2. Result</h2>
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="missedServe" />
-                        Missed serve
-                    </label>
+            <div class="record-outcome">
+                <div class="record-step">
+                    <h3 id="passRatingLabel">Pass rating</h3>
+                    <div id="passRatingOptions" class="rating-grid" role="group" aria-labelledby="passRatingLabel"></div>
                 </div>
-                <div id="passerStep">
-                    <h3>Passer</h3>
-                    <div id="passerOptions" class="chip-grid"></div>
-                    <h3>Pass rating</h3>
-                    <div id="passRatingOptions" class="rating-grid"></div>
+                <button type="button" id="missedServe" class="chip-button missed-serve" aria-pressed="false">Missed serve</button>
+            </div>
+            <div class="record-controls">
+                <div class="record-options">
+                    <div id="derivedServeRating">Serve rating · -</div>
+                    <label class="checkbox-label"><input type="checkbox" id="instantScoring"> Auto-save on rating</label>
                 </div>
-                <div id="derivedServeRating" class="derived-rating">Serve rating: -</div>
                 <div class="rep-form-actions">
-                    <button id="recordRepButton" disabled>Record Rep</button>
-                    <button type="button" id="cancelEditRepButton" class="secondary-button" hidden>Cancel Edit</button>
+                    <button type="button" id="recordRepButton" disabled>Record rep</button>
+                    <button type="button" id="cancelEditRepButton" class="secondary-button" hidden>Cancel edit</button>
                 </div>
-                <div id="recordResult" class="inline-message"></div>
             </div>
+        </fieldset>
+        <div class="record-feedback">
+            <div id="recordResult" class="inline-message" role="status">Loading session…</div>
+            <button type="button" id="undoRepButton" class="secondary-button" disabled>Undo last</button>
         </div>
+        <p id="recordShortcuts" class="record-shortcuts"><kbd>0</kbd>–<kbd>3</kbd> Rate pass, <kbd>M</kbd> Miss, <kbd>R</kbd> Record</p>
     </section>
 
-    <section class="panel-card">
+    <section class="panel-card record-recent">
         <div class="section-header">
-            <h2>Recent Reps</h2>
+            <h2>Recent reps</h2>
             <span id="recentCount" class="pill-label"></span>
         </div>
         <div class="table-wrapper">
             <table class="custom-table" id="recentRepsTable">
                 <thead>
                 <tr>
-                    <th>Time</th>
-                    <th>Server</th>
-                    <th>Passer</th>
-                    <th>Missed Serve</th>
-                    <th>Pass Rating</th>
-                    <th>Serve Rating</th>
-                    <th>Actions</th>
+                    <th scope="col">Server</th>
+                    <th scope="col">Result</th>
+                    <th scope="col">Time</th>
+                    <th scope="col"><span class="record-visually-hidden">Actions</span></th>
                 </tr>
                 </thead>
                 <tbody></tbody>
@@ -83,17 +90,15 @@
     </section>
 </div>
 
-<div id="playerFilterOverlay" class="overlay-backdrop" hidden>
-    <div class="overlay-card">
-        <div class="section-header">
-            <h2 id="playerFilterOverlayTitle">Edit Players</h2>
-            <button type="button" id="closePlayerFilterOverlay" class="secondary-button">Close</button>
-        </div>
-        <div class="action-row-buttons filter-button-row">
-            <button type="button" id="overlayShowAllPlayersButton" class="secondary-button">Show All</button>
-            <button type="button" id="overlayHideAllPlayersButton" class="secondary-button">Hide All</button>
-            <button type="button" id="overlaySelectComplementButton" class="secondary-button" hidden></button>
-        </div>
-        <div id="playerFilterOverlayOptions" class="checkbox-grid"></div>
+<dialog id="playerFilterOverlay" class="overlay-card record-filter-dialog" aria-labelledby="playerFilterOverlayTitle">
+    <div class="section-header">
+        <h2 id="playerFilterOverlayTitle">Edit players</h2>
+        <button type="button" id="closePlayerFilterOverlay" class="secondary-button" autofocus>Done</button>
     </div>
-</div>
+    <div class="action-row-buttons filter-button-row">
+        <button type="button" id="overlayShowAllPlayersButton" class="secondary-button">Show all</button>
+        <button type="button" id="overlayHideAllPlayersButton" class="secondary-button">Hide all</button>
+        <button type="button" id="overlaySelectComplementButton" class="secondary-button" hidden></button>
+    </div>
+    <div id="playerFilterOverlayOptions" class="checkbox-grid"></div>
+</dialog>

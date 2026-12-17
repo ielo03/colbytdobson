@@ -12,6 +12,9 @@ const get = async (req, res) => {
 
     return res.render("servereceiveStats", {
         layout: "tracker",
+        compact: true,
+        statsPage: true,
+        teamPath: "/servereceive/" + encodeURIComponent(teamName),
         page: "Stats",
         title: `${teamName} Stats`,
         loginRequired: "true",

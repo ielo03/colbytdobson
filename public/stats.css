@@ -1,0 +1,76 @@
+#servereceiveStatsPage{--second:#91d9e4;overflow-wrap:anywhere}
+[data-theme=light] #servereceiveStatsPage{--second:#12697a}
+.stat-head,.scope-actions,#legend,.scrub{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.stat-head{margin:0 0 16px}
+.stat-head :is(h1,h2){margin:0 auto 0 0}
+.stat-head h1{font-size:clamp(28px,4vw,46px)}
+.stat-head h2{font-size:clamp(21px,2vw,26px)}
+#servereceiveStatsPage button:not(#refreshStatsButton),#servereceiveStatsPage select{
+  background:var(--bg);color:var(--white);border:1px solid var(--border);padding:9px 12px;
+  border-radius:8px;min-height:42px;font:600 15px Space,sans-serif;cursor:pointer;max-width:100%
+}
+#servereceiveStatsPage select{font-size:16px;padding-right:6px;text-overflow:ellipsis}
+#servereceiveStatsPage .scope select{background:var(--surface);width:100%;display:block;margin-top:6px}
+.scope{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.scope label,.stat-note,#chartNote,#selectionCount,.stat-card small,.stat-card span,#statsStatus,#statsEmpty{color:var(--muted);font-size:14px}
+#statsStatus:not(:empty),#statsEmpty{padding:16px 0}
+#selectionCount{cursor:pointer;padding:14px 0}
+#statsSessions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:8px;margin:12px 0 20px;max-height:280px;overflow:auto}
+#statsSessions label{display:flex;align-items:center;gap:8px;padding:9px;background:var(--surface);border-radius:8px;cursor:pointer}
+#statsSessions input{width:18px;height:18px;flex:none}
+#overallStats,.stat-panels{display:grid;gap:16px;margin-bottom:16px}
+#overallStats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat-card{display:grid;gap:4px;padding:clamp(12px,1.6vw,21px)}
+.stat-card strong{font-size:clamp(26px,3vw,38px);letter-spacing:-.05em}
+.stat-panels{grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr)}
+#report .panel-card{padding:clamp(14px,2vw,25px);margin-bottom:16px}
+#report .stat-panels .panel-card{margin:0}
+.line0{color:var(--accent)}
+.line1{color:var(--second)}
+#legend{font-size:14px;gap:8px 20px}
+#legend span:before{content:'';display:inline-block;width:24px;margin:0 6px 3px 0;border-top:3px solid}
+#legend .line1:before{border-top-style:dashed}
+#plot{margin:15px 0 8px;touch-action:pan-y;cursor:crosshair}
+#plot svg{display:block;width:100%;height:auto;stroke:none;overflow:visible}
+#plot text{fill:var(--muted);font:11px Mono,monospace}
+#plot line{stroke:var(--line);stroke-width:1}
+#plot #guide{stroke:var(--muted);stroke-dasharray:3 4}
+.series{stroke:currentColor;stroke-width:3;stroke-linejoin:round}
+.series.line1{stroke-dasharray:6 6;stroke-width:2}
+.dot{fill:currentColor;stroke:var(--surface);stroke-width:1.5}
+.scrub{flex-wrap:nowrap;gap:6px}
+#point{flex:1;min-width:0;text-align:center;font-size:14px}
+#point b{display:block}
+#point span{display:inline-block;margin:3px 6px;max-width:100%}
+#chartNote,.stat-note{line-height:1.45;margin:12px 0 0}
+#distribution h3{font-size:16px;margin:20px 0 10px}
+.rating-bar{display:grid;grid-template-columns:1em 1fr minmax(3em,auto) 3em;align-items:center;gap:6px;text-align:right;font:14px Mono,monospace;padding:8px 0}
+.rating-bar>div{height:10px;background:var(--line);border-radius:3px;overflow:hidden}
+.rating-bar span:last-child{color:var(--muted)}
+.rating-bar div span{display:block;height:100%;background:var(--accent)}
+#distribution>div+div .rating-bar div span{background:var(--second)}
+#report .table-wrapper{margin-top:15px}
+#report table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+#report :is(td,th){padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);min-width:84px}
+#report th:first-child{position:sticky;left:0;text-align:left;background:var(--surface);min-width:115px;max-width:165px;box-shadow:1px 0 var(--line)}
+#report tbody tr:hover{background:var(--soft)}
+#servereceiveStatsPage table button,#report tbody a{background:none;border:none;font-size:14px;padding:4px;line-height:1.2;text-align:inherit}
+#servereceiveStatsPage tbody button,#report tbody a{color:var(--accent);overflow-wrap:anywhere}
+#report thead th{background:var(--surface)}
+@media(max-width:960px){
+  .stat-panels{grid-template-columns:100%}
+  #distribution{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  #distribution h3{margin-top:0}
+}
+@media(max-width:660px){
+  .scope{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .scope label:last-child{grid-column:1/-1}
+  #overallStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #distribution{grid-template-columns:100%}
+  .stat-head{gap:10px}
+  .stat-head h1{width:100%}
+  .stat-head .back{margin-right:auto}
+  #report th:first-child{min-width:92px;max-width:108px}
+  #report .table-wrapper{overflow:auto}
+  .stat-card small,.stat-card span{font-size:13px}
+}

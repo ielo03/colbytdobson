@@ -11,16 +11,22 @@
 <link rel="stylesheet" href="tool.css">
 <link rel="stylesheet" href="styles/servereceive.css">
 <link rel="stylesheet" href="tracker.css">
+{{#if recordPage}}<link rel="stylesheet" href="/record.css">{{/if}}
+{{#if statsPage}}<link rel="stylesheet" href="/stats.css">{{/if}}
 <script src="theme.js"></script>
 <script src="scripts/base.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="scripts/login.js"></script>
 <script src="scripts/loginRequired.js"></script>
-<script src="scripts/servereceive{{page}}.js"></script>
+{{#if statsPage}}
+<script type="module" src="/scripts/servereceiveStats.js"></script>
+{{else}}
+<script src="scripts/servereceive{{page}}.js?v=2"></script>
+{{/if}}
 <script defer src="sprites.js"></script>
 <script defer src="tool.js"></script>
 </head>
-<body class="tracker-page">
+<body class="tracker-page{{#if compact}} compact-tracker{{/if}}">
 <main class="wrap">
   {{#unless home}}<a class="back" href="/servereceive">← My teams</a>{{/unless}}
   <div class="tracker-intro">
@@ -38,6 +44,10 @@
   <div id="main" class="{{#if home}}teams-home{{/if}}">{{{body}}}</div>
 </main>
 <script>
+{{#if compact}}
+// Leave the private practice view before another account signs in.
+window.addEventListener('loggedOut',()=>location.replace('/servereceive'))
+{{/if}}
 window.addEventListener('load',()=>{
   if (!window.google?.accounts?.id) document.querySelector('#login-help').hidden=false
 })

@@ -767,6 +767,33 @@ export const removeServeReceiveRep = async (userId, teamId, sessionId, repId) =>
     }
 };
 
+// Send counts by rating, not the full rep history. Each role is counted independently.
+export const getRatingHistory = async (userId, teamId) => {
+    const connection = await newConnection();
+    try {
+        await ensureServeReceiveTables(connection);
+        await ensureAuthorizedTeam(connection, userId, teamId);
+        const [sessions] = await connection.execute(
+            `SELECT sessionId, sessionName, createdAt FROM sessions
+             WHERE teamId = ? ORDER BY createdAt, sessionId`, [teamId]
+        );
+        const [ratings] = await connection.execute(
+            `SELECT sessionId, serverPlayerId AS playerId, MAX(serverName) AS playerName,
+                    'serve' AS skill, serveRating AS rating, COUNT(*) AS attempts,
+                    SUM(missedServe) AS misses
+             FROM serveReceiveReps WHERE teamId = ?
+             GROUP BY sessionId, serverPlayerId, serveRating
+             UNION ALL
+             SELECT sessionId, passerPlayerId, MAX(passerName), 'pass', passRating, COUNT(*), 0
+             FROM serveReceiveReps WHERE teamId = ? AND passRating IS NOT NULL AND missedServe = 0
+             GROUP BY sessionId, passerPlayerId, passRating`, [teamId, teamId]
+        );
+        return {sessions, ratings};
+    } finally {
+        await connection.end();
+    }
+};
+
 export const getTeamStats = async (userId, teamId, sessionIds = []) => {
     let connection;
     try {

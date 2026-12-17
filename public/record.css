@@ -1,0 +1,438 @@
+#servereceiveSessionPage {
+    margin-inline: auto;
+    max-width: 64rem;
+}
+
+#servereceiveSessionPage .recording-heading {
+    align-items: center;
+    flex-direction: row;
+    gap: .75rem;
+    margin-bottom: .9rem;
+}
+
+.recording-heading h1 {
+    margin: .2rem 0 0;
+}
+
+.session-links {
+    display: flex;
+    gap: 1rem;
+    color: var(--accent);
+    align-self: end;
+    flex-shrink: 0;
+    min-height: 2.75rem;
+    padding: .55rem 0;
+}
+
+.record-eyebrow,
+.record-shortcuts,
+.record-rep-scores {
+    color: var(--muted);
+    font: .76rem Mono, monospace;
+}
+
+.record-eyebrow {
+    color: var(--accent);
+    letter-spacing: .12em;
+}
+
+#servereceiveSessionPage .panel-card {
+    margin-bottom: 1rem;
+    padding: clamp(.8rem, 2.4vw, 1.5rem);
+}
+
+.record-panel-heading {
+    align-items: center;
+    display: flex;
+    gap: .75rem;
+    justify-content: space-between;
+    margin-bottom: .85rem;
+}
+
+#servereceiveSessionPage .record-panel-heading h2 {
+    margin: 0;
+}
+
+.record-filters {
+    position: relative;
+}
+
+.record-filters summary {
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    cursor: pointer;
+    display: flex;
+    font-weight: 650;
+    gap: .6rem;
+    min-height: 2.75rem;
+    padding: .4rem .65rem;
+    white-space: nowrap;
+}
+
+.record-filters summary::after {
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    content: "";
+    height: .4rem;
+    transform: rotate(45deg) translateY(-.12rem);
+    width: .4rem;
+}
+
+.record-filter-menu {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: .6rem;
+    box-shadow: 0 .5rem 1.5rem #0005;
+    display: grid;
+    gap: .35rem;
+    min-width: 12rem;
+    padding: .4rem;
+    position: absolute;
+    right: 0;
+    top: calc(100% + .25rem);
+    z-index: 2;
+}
+
+.record-filter-menu button {
+    justify-content: space-between;
+    min-height: 2.75rem;
+    text-align: left;
+}
+
+.record-filter-menu span {
+    color: var(--muted);
+    font-size: .85em;
+}
+
+.recording-panel .record-flow {
+    border: 0;
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    min-width: 0;
+    padding: 0;
+}
+
+.record-players {
+    display: grid;
+    gap: clamp(.85rem, 2.5vw, 1.5rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.record-players .record-step {
+    align-content: start;
+}
+
+.recording-panel .chip-grid {
+    display: grid;
+    gap: .4rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.5rem), 1fr));
+}
+
+#servereceiveSessionPage .chip-button {
+    justify-content: center;
+    min-height: 2.75rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: .45rem .5rem;
+    text-align: center;
+    touch-action: manipulation;
+}
+
+#servereceiveSessionPage .chip-button.selected {
+    box-shadow: inset 0 -3px color-mix(in srgb, var(--ink) 25%, transparent);
+    font-weight: 700;
+}
+
+.record-empty {
+    color: var(--muted);
+    font-size: .9rem;
+    grid-column: 1 / -1;
+}
+
+.record-outcome {
+    align-items: end;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: .5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-top: .85rem;
+}
+
+.record-outcome .rating-grid {
+    display: grid;
+    gap: .4rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#servereceiveSessionPage .record-outcome .chip-button {
+    min-height: 3.25rem;
+}
+
+#passRatingOptions button {
+    font: 1.12rem Mono, monospace;
+}
+
+#servereceiveSessionPage .missed-serve {
+    padding-inline: .8rem;
+}
+
+.record-controls,
+.record-feedback {
+    align-items: center;
+    display: flex;
+    gap: .5rem .9rem;
+    justify-content: space-between;
+}
+
+.record-options {
+    align-items: center;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: .88rem;
+    gap: .4rem 1.2rem;
+}
+
+.record-options label {
+    cursor: pointer;
+    min-height: 2.75rem;
+}
+
+.record-options input {
+    flex: none;
+    height: 1rem;
+    margin: 0;
+    width: 1rem;
+}
+
+.record-controls .rep-form-actions {
+    flex-shrink: 0;
+    gap: .35rem;
+}
+
+.record-feedback {
+    border-top: 1px solid var(--line);
+    margin-top: .75rem;
+    padding-top: .55rem;
+}
+
+.record-feedback .inline-message {
+    min-height: 0;
+    padding: 0;
+}
+
+#recordRepButton,
+#cancelEditRepButton,
+#undoRepButton {
+    min-height: 2.75rem;
+    touch-action: manipulation;
+}
+
+#undoRepButton {
+    flex: none;
+}
+
+.record-shortcuts {
+    line-height: 1.5;
+    margin-top: .35rem;
+}
+
+.record-shortcuts kbd {
+    color: var(--white);
+}
+
+.record-recent .section-header {
+    align-items: center;
+    flex-direction: row;
+    gap: .5rem;
+    margin-bottom: .35rem;
+}
+
+#recentRepsTable {
+    text-align: left;
+}
+
+#recentRepsTable th,
+#recentRepsTable td {
+    min-width: 0;
+    text-align: left;
+}
+
+#recentRepsTable th:first-child,
+#recentRepsTable td:first-child {
+    padding-left: .65rem;
+}
+
+.record-rep-scores {
+    display: block;
+    margin-top: .25rem;
+}
+
+.record-miss-text {
+    color: var(--accent);
+}
+
+#recentRepsTable .rep-row-actions {
+    gap: .35rem;
+    justify-content: end;
+}
+
+#recentRepsTable button {
+    min-height: 2.75rem;
+}
+
+.record-visually-hidden {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+dialog.record-filter-dialog {
+    box-shadow: 0 1rem 3rem #0008;
+    margin: auto;
+    width: min(calc(100% - 1.5rem), 42rem);
+}
+
+.record-filter-dialog .section-header {
+    align-items: center;
+    flex-direction: row;
+}
+
+.record-filter-dialog .filter-button-row {
+    margin-block: .85rem;
+}
+
+.record-filter-dialog button,
+.record-filter-dialog .checkbox-card {
+    min-height: 2.75rem;
+}
+
+.record-filter-dialog [hidden] {
+    display: none;
+}
+
+@media (max-width: 660px) {
+    .record-players {
+        grid-template-columns: 1fr;
+    }
+
+    .recording-panel .chip-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 5rem), 1fr));
+    }
+
+    .record-options {
+        align-content: center;
+        align-items: start;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .recording-panel .record-flow {
+        gap: .8rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .record-recent .table-wrapper {
+        overflow: visible;
+    }
+
+    #recentRepsTable {
+        min-width: 0;
+    }
+
+    #recentRepsTable tbody {
+        display: block;
+    }
+
+    #recentRepsTable thead {
+        clip-path: inset(50%);
+        position: absolute;
+    }
+
+    #recentRepsTable tbody tr {
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        column-gap: .5rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: .45rem 0;
+    }
+
+    #recentRepsTable tbody td {
+        border: 0;
+        overflow-wrap: anywhere;
+        padding: .2rem 0;
+    }
+
+    #recentRepsTable td:first-child {
+        font-weight: 700;
+        padding-left: 0;
+    }
+
+    #recentRepsTable td:nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    #recentRepsTable td:nth-child(3) {
+        color: var(--muted);
+        font-size: .85rem;
+        grid-column: 2;
+        grid-row: 1;
+        text-align: right;
+    }
+
+    #recentRepsTable td:nth-child(4) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    #recentRepsTable .record-empty-reps {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 380px) {
+    .record-controls {
+        align-items: stretch;
+        flex-wrap: wrap;
+    }
+}
+
+@media (hover: none) {
+    #servereceiveSessionPage button:enabled:hover {
+        transform: none;
+    }
+
+    .record-shortcuts {
+        display: none;
+    }
+}
+
+@media (max-width: 660px) {
+    #serverOptions:not(.expanded):has(.selected) .chip-button:not(.selected) {
+        display: none;
+    }
+    #serverOptions:not(.expanded) .selected {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        padding-inline: .85rem;
+    }
+    #serverOptions:not(.expanded) .selected::after {
+        content: "Change ▾";
+        font-size: .85rem;
+    }
+    #servereceiveSessionPage .recording-heading h1 {font-size: 24px}
+    .recording-heading .record-eyebrow {display: none}
+    .recording-panel .record-step {gap: .35rem}
+    .recording-panel .record-players {gap: .65rem}
+    .recording-panel .record-outcome {padding-top: .5rem}
+    #servereceiveSessionPage .missed-serve {max-width: 5rem; padding: .25rem}
+    #servereceiveSessionPage .rating-grid .chip-button {padding: .25rem}
+}

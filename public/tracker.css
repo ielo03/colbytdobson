@@ -59,3 +59,13 @@
 .tracker-page:has(.back) #logout-div{margin:-26px 0 10px}
 .tracker-page:has(.back) #placeholder{margin-top:24px}
 .filter-summary-grid{margin-top:12px}
+.compact-tracker .tool-nav{height:58px}
+.compact-tracker .tool-nav+main{padding-block:15px 42px}
+.compact-tracker .tool-nav .logo img{width:36px}
+.compact-tracker .back,.compact-tracker #logout-div{font-size:14px}
+.compact-tracker #profile{width:28px;height:28px}
+@media(max-width:800px){
+  .compact-tracker .wrap{width:94%}
+  .compact-tracker .tool-nav{height:50px}
+  .compact-tracker .tool-nav+main{padding-top:10px}
+}

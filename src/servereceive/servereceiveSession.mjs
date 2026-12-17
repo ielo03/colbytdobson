@@ -17,6 +17,9 @@ const get = async (req, res) => {
 
     return res.render("servereceiveSession", {
         layout: "tracker",
+        compact: true,
+        recordPage: true,
+        teamPath: "/servereceive/" + encodeURIComponent(teamName),
         page: "Session",
         title: `Record ${sessionName}`,
         loginRequired: "true",
