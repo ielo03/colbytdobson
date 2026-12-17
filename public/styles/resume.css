@@ -1,59 +1,53 @@
-.resume .wrap{max-width:1080px}
-.identity,.contact-row,.resume h3,.resume li:has(.dates){
-  display:flex;align-items:baseline;justify-content:space-between;gap:8px 22px;flex-wrap:wrap
-}
-.identity{align-items:center}
+@font-face{font-family:Montserrat;src:url(/assets/montserrat-normal.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Montserrat;src:url(/assets/montserrat-italic.woff2);font-weight:100 900;font-style:italic;font-display:swap}
+.resume .wrap{max-width:920px}
+.resume main.wrap{padding-top:24px;font:500 15px/1.42 Montserrat,Arial,sans-serif}
+.identity{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
 .identity .tag{font-size:14px}
-.identity h1{font-size:clamp(44px,6vw,80px);margin:8px 0 0}
-.identity .primary{font-weight:650}
+.identity .primary{font:650 15px Space,sans-serif;padding:11px 16px;transition:color var(--fade),background-color var(--fade),box-shadow var(--fade),transform .18s}
 [data-theme=light] .identity .primary{color:#fff8ed;box-shadow:0 3px #672919}
 [data-theme=light] .identity .primary:hover{background:#83321f}
-.contact-row{justify-content:flex-start;color:var(--muted);margin:22px 0 36px}
-.contact-row a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
-.resume section{display:grid;grid-template-columns:23% 1fr;gap:4%;padding:36px 0;border:0;border-top:1px solid var(--line)}
-.resume h2{font-size:clamp(22px,2.3vw,30px);color:var(--accent)}
-.resume h3{font-size:20px;letter-spacing:-.025em;line-height:1.3}
-.resume article+article{margin-top:32px}
-.resume ul,.resume section p{line-height:1.55;color:var(--muted)}
-.resume ul{padding-left:18px;margin:12px 0 0}
-.resume li::marker{color:var(--accent)}
-.resume li+li,.resume section p+p{margin-top:7px}
-.resume section:first-of-type ul{list-style:none;padding:0}
-.resume strong{color:var(--white)}
-.dates{font:13px/1.5 Mono,monospace;color:var(--muted);letter-spacing:0}
-@media(max-width:900px){
-  .resume section{display:block;padding:28px 0}
-  .resume h2{margin-bottom:18px;font-size:26px}
-}
-@media(max-width:600px){
-  .identity{gap:20px}
-  .contact-row{font-size:14px;gap:10px 16px;margin-bottom:26px}
+.resume h1{text-align:center;font-size:1.8em;letter-spacing:0;line-height:1.2;font-weight:600;margin:0 0 .2em}
+.contact-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;row-gap:.2em;font-weight:600;font-size:1.1em}
+.contact-row a{display:inline;text-decoration:underline;text-underline-offset:.13em;color:var(--accent);transition:color var(--fade)}
+.contact-row a:hover{color:var(--white)}
+.contact-row a::before{content:"";display:inline-block;height:1em;vertical-align:middle;border-left:1px solid var(--white);margin:0 .4em}
+.resume section{padding:0;border:0;margin-top:.8em}
+.resume h2{font-size:1.32em;text-transform:uppercase;letter-spacing:0;line-height:1.3;margin-bottom:.12em}
+.resume :is(h2,h3,strong,section:first-of-type,section:last-of-type){font-weight:600}
+.resume h3,.resume section:first-of-type li,.resume strong{font-size:1.1em}
+.resume h3,.resume li:has(.dates){display:flex;justify-content:space-between;align-items:baseline;gap:1em}
+.dates{white-space:nowrap}
+.resume article+article{margin-top:.3em}
+.resume ul{margin:0;list-style:none;padding-left:6.6%}
+.resume li{position:relative}
+.resume li::before{content:"-";position:absolute;left:-3.5%}
+.resume .minor{margin-left:7%}
+.resume section p+p{margin-top:.12em}
+@media screen and (max-width:900px){
+  .resume .wrap{width:90%}
+  .contact-row{font-size:.92em}
   .resume h3,.resume li:has(.dates){display:block}
-  .dates{display:block;margin-top:4px}
-  .resume section:first-of-type li+li{margin-top:12px}
+  .dates{display:block;font-size:.87em;color:var(--muted);transition:color var(--fade)}
+  .resume article+article{margin-top:.7em}
+  .resume li+li{margin-top:.3em}
 }
-@page{size:letter;margin:.42in}
+@media screen and (max-width:600px){
+  .contact-row{gap:.25em .8em}
+  .contact-row a::before{display:none}
+  .resume section{margin-top:1.4em}
+  .resume ul{padding-left:1.2em}
+  .resume li::before{left:-1em}
+}
+@page{size:letter;margin:.5in}
 @media print{
-  .resume{background:white;color:black;font:9pt/1.15 Arial,sans-serif;--muted:black;--white:black;--accent:black;--line:#666}
-  .resume .wrap{width:100%;padding:0}
-  .resume nav,.identity .tag,.identity .primary,.identity h1 span{display:none}
-  .identity h1{margin:0;font-size:19pt}
-  .contact-row{margin:4pt 0;gap:12pt}
-  .resume section{display:block;padding:4pt 0}
-  .resume h2{font-size:11pt;margin:0 0 3pt}
-  .resume h3{font-size:9.5pt;line-height:1.15}
-  .resume article+article{margin-top:5pt}
-  .resume ul,.resume section p{line-height:1.15;margin:0}
-  .resume li+li,.resume section p+p{margin-top:1pt}
-  .dates{font:9pt Arial,sans-serif}
-  .resume article{break-inside:avoid}
-}
-@media screen{
-  .resume :is(h2,h1 span,ul,section p,strong,.dates,.contact-row){
-    transition:color var(--fade)
-  }
-  .resume .primary{transition:color var(--fade),background-color var(--fade),box-shadow var(--fade),transform .18s}
-}
-@media print{
+  .resume{background:white;color:black;--accent:black;--white:black}
   .resume *{transition:none!important}
+  .resume .wrap{width:100%;max-width:none}
+  .resume main.wrap{padding:0;font-size:9pt;line-height:1.35}
+  .resume nav,.identity{display:none}
+  .resume section{margin-top:.25em}
+  .resume article+article{margin-top:.12em}
+  .resume article{break-inside:avoid}
+  .contact-row{font-size:1.2em}
 }
