@@ -416,18 +416,6 @@ dialog.record-filter-dialog {
 }
 
 @media (max-width: 660px) {
-    #serverOptions:not(.expanded):has(.selected) .chip-button:not(.selected) {
-        display: none;
-    }
-    #serverOptions:not(.expanded) .selected {
-        grid-column: 1 / -1;
-        justify-content: space-between;
-        padding-inline: .85rem;
-    }
-    #serverOptions:not(.expanded) .selected::after {
-        content: "Change ▾";
-        font-size: .85rem;
-    }
     #servereceiveSessionPage .recording-heading h1 {font-size: 24px}
     .recording-heading .record-eyebrow {display: none}
     .recording-panel .record-step {gap: .35rem}

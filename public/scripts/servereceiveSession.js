@@ -143,11 +143,6 @@ const visiblePlayers = (mode) => {
 const renderPlayerSelectors = () => {
     const toChoice = ({playerId, playerName}) => ({id: playerId, label: playerName});
     renderChoices("serverOptions", visiblePlayers("server").map(toChoice), (id) => {
-        // Tapping the current server again expands the roster on small screens.
-        const grid = getElement("serverOptions");
-        const expand = matchMedia("(max-width: 660px)").matches &&
-            sessionPageState.selectedServerId === id && !grid.classList.contains("expanded");
-        grid.classList.toggle("expanded", expand);
         sessionPageState.selectedServerId = id;
         updateControls();
     }, "No servers shown. Check player filters.");
@@ -309,7 +304,6 @@ const writeRep = (method, rep) => request("rep", {
 });
 
 const clearOutcome = () => {
-    getElement("serverOptions").classList.remove("expanded");
     sessionPageState.selectedPasserId = null;
     sessionPageState.selectedPassRating = null;
     sessionPageState.missedServe = false;
