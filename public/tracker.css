@@ -7,7 +7,7 @@
 .tracker-intro p,.muted-text,#placeholder p,.stat-label{color:var(--muted);line-height:1.55}
 #logout-div{align-items:center;gap:10px;margin-top:16px}
 #profile{width:32px;height:32px;border-radius:50%}
-#login-div{margin-top:20px;min-height:42px}
+#login-div{margin-top:20px;min-height:42px;color-scheme:light}
 #placeholder p{margin-top:10px}
 #main,.teams-home>h1,.teams-home>.muted-text,.teams-home>br,#teams br{display:none}
 .tracker-page h2{font-size:clamp(21px,2.5vw,30px)}
