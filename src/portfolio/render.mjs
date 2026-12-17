@@ -6,12 +6,13 @@ export const read = name => readFileSync(new URL(name,import.meta.url),'utf8')
 const origin = 'https://colbytdobson.com'
 const pages = new Map([
   ['/', ['Colby Dobson | Software Engineer & Researcher','San Francisco software engineer and research assistant working on machine learning and embedded systems. Explore my projects, tools, and research.']],
+  ['/resume',['Résumé | Colby Dobson','My education, work experience, projects, and technical skills in software engineering, embedded systems, and machine learning.']],
   ['/questionablecocktails/about',['About Questionable Cocktails | Colby Dobson','The project proposal, user stories, architecture, and team behind Questionable Cocktails.']],
   ...featured.map(item=>[item.url,[item.name+' | Colby Dobson',item.summary]]),
   ...projects.map(item=>['/projects/'+item.slug,[item.name+' | Colby Dobson',item.summary]])
 ])
 export const paths=[...pages.keys()]
-export const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...paths,'/resume','/colby-dobson-resume.pdf','/colby-dobson-resume.html'].map(path=>'  <url><loc>'+origin+path+'</loc></url>').join('\n')+'\n</urlset>'
+export const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...paths,'/colby-dobson-resume.pdf','/colby-dobson-resume.html'].map(path=>'  <url><loc>'+origin+path+'</loc></url>').join('\n')+'\n</urlset>'
 const meta=Handlebars.compile(`<title>{{title}}</title>
 <meta name="description" content="{{description}}">
 <link rel="canonical" href="{{url}}">

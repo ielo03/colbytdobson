@@ -1,6 +1,130 @@
-<div class="download-a">
-    <a href="/colby-dobson-resume.pdf" download>
-        <button class="purple-button">Download Resume</button>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090e20">
+  {{{metadata}}}
+  <link rel="icon" href="/assets/cd.svg">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tool.css">
+  <link rel="stylesheet" href="/styles/resume.css">
+  <script defer src="/tool.js"></script>
+</head>
+<body class="resume">
+<main class="wrap">
+  <div class="identity">
+    <div>
+      <p class="tag">Résumé</p>
+      <h1>Colby Dobson<span>.</span></h1>
+    </div>
+    <a class="primary" href="/colby-dobson-resume.pdf" download>Download PDF
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
     </a>
-</div>
-<iframe class="resume-preview" src="colby-dobson-resume.html" title="Colby Dobson resume"></iframe>
+  </div>
+  <div class="contact-row">
+    <span>SF, CA</span>
+    <a href="mailto:colbytdobson@gmail.com">colbytdobson@gmail.com</a>
+    <a href="/">colbytdobson.com</a>
+    <a href="https://www.linkedin.com/in/colbytdobson/">LinkedIn</a>
+    <a href="https://github.com/ielo03">GitHub</a>
+  </div>
+  <section>
+    <h2>Education</h2>
+    <div>
+      <article>
+        <h3>University of San Francisco, San Francisco, CA</h3>
+        <ul>
+          <li>M.S. in Computer Science; AI Concentration <span class="dates">August 2023 - May 2026</span></li>
+          <li>B.S. in Computer Science <span class="dates">August 2021 - May 2025</span></li>
+          <li>Minor in Mathematics</li>
+          <li>President, Club Men’s Volleyball <span class="dates">August 2023 - May 2026</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>Work experience</h2>
+    <div>
+      <article>
+        <h3>Research Assistant <span class="dates">June 2026 - Present</span></h3>
+        <ul>
+          <li>Developing a foundation model for astronomical spectroscopy to outperform existing redshift pipelines, enable real-time rare-object detection, improve survey targeting, and increase robustness to noise</li>
+          <li>Co-authoring a series of papers presenting domain-specific architectural advances and rare-object discoveries</li>
+          <li>Designing interpretable prediction heads to isolate per-source spectral features while retaining performance</li>
+          <li>Conducting rigorous HPC experiments on millions of spectra using controlled ablations and benchmarking</li>
+        </ul>
+      </article>
+      <article>
+        <h3>University of San Francisco, Computer Science Tutor &amp; TA <span class="dates">August 2024 - December 2025</span></h3>
+        <ul>
+          <li>Diagnosed implementation and design issues while explaining complex concepts at an elementary level</li>
+          <li>Graded Cloud Computing assignments and debugged networking and configuration issues in office hours</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Sláinte Volleyball Club, Head Coach <span class="dates">September 2021 - July 2025</span></h3>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>Projects</h2>
+    <div>
+      <article>
+        <h3>Embedded Systems Arcade Game <span class="dates">Spring 2025 - Present</span></h3>
+        <ul>
+          <li>Built an ST7796S driver on the Pico SDK for RP2040, achieving 92% of theoretical max fps without visible tearing, despite memory constrained to 2/3 a framebuffer and SPI bandwidth below one frame per refresh</li>
+          <li>Brought up distributed Raspberry Pis with custom hardware, GPIO/UART, and real-time input arbitration</li>
+          <li>Designed fault-tolerant timing protocols for multi-device sync with 1 controller and many players on 2 lines</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Alpha-Zero Style Go Engine <span class="dates">Spring 2026</span></h3>
+        <ul>
+          <li>Built a self-play pipeline with policy/value CNNs, PUCT MCTS, and player-pool sampling from prior models</li>
+          <li>Implemented replay tooling and candidate-vs-champion evaluation gating to compare checkpoints, promote stronger models, and unify data generation, training, and evaluation in a continuous learning loop</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Agentic Assistant <span class="dates">Spring 2026</span></h3>
+        <ul>
+          <li>Co-architected a multi-user agent runtime as microservices supporting task execution with tool use and multi-step orchestration across planning, retrieval, and actions beyond single-call LLM interactions</li>
+          <li>Built personalized RAG memory using vector databases and embedding models to persist user preferences, retrieve long-term context, and ground agent responses and actions in user history</li>
+        </ul>
+      </article>
+      <article>
+        <h3>RISC-V Emulator <span class="dates">Spring 2023</span></h3>
+        <ul>
+          <li>Implemented a RISC-V emulator in C with instruction decoding and execution for basic instruction types, and extended its set-associative cache simulator with multiword block fills and LRU replacement</li>
+          <li>Built a five-stage RISC-V processor in Digital with hazard tracking, forwarding, stalls, and pipeline flushing</li>
+          <li>Designed a dual-bank memory datapath with interleaved 64-bit banks to support misaligned byte, word, and doubleword loads and stores across memory-word boundaries</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Reverse Proxy <span class="dates">Fall 2024</span></h3>
+        <ul>
+          <li>De-facto lead on a team of engineers in partnership with Consilient Labs working to develop a scalable and efficient reverse proxy as the primary layer of security for a prod API with fine-grained permission control</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>Technical skills</h2>
+    <div>
+      <p><strong>Programming Languages:</strong> C, C++, Python, Rust, JavaScript, Java, RISC-V Assembly</p>
+      <p><strong>Systems:</strong> Linux, Embedded Systems, Firmware Bring-Up, Multithreading, HW/SW Integration, GPIO/UART, IPC, Real-Time Constraints, Concurrency, Distributed Systems, Networking, Computer Architecture, Protocols</p>
+      <p><strong>Infrastructure:</strong> Git, Docker, AWS, CI/CD, Microservices, Actions, K8s, REST, SQL, noSQL, OAuth, Prometheus/Grafana</p>
+      <p><strong>AI/ML:</strong> PyTorch, CNNs, Transformers, Agent Workflows, Agent Infrastructure, LLM Integration, RAG, Self-Play/RL</p>
+    </div>
+  </section>
+  <section>
+    <h2>Coursework</h2>
+    <div>
+      <p>Operating Systems, Systems Foundations, Compilers, Advanced Algorithms, Machine Learning, Bayesian Deep Learning, Program Synthesis, Advanced Linear Algebra, Cloud Computing</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
