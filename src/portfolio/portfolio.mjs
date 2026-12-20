@@ -8,7 +8,7 @@ export const featured = [
   },
   {
     "name": "Questionable Cocktails",
-    "homeSummary": "Expertly concocts authentic, one-of-a-kind cocktails, crafted spontaneously without the constraints of traditional recipes",
+    "homeSummary": "Spontaneously concocts one-of-a-kind cocktails without the constraints of traditional recipes",
     "summary": "Pick a style, list what’s on hand, or let me surprise you.",
     "url": "/questionablecocktails",
     "label": "Mix a drink",
