@@ -54,7 +54,7 @@
 {{#each featured}}
 <a class="card tool" href="{{url}}">
   {{> scene}}
-  <span class="copy"><span class="title">{{name}}</span><span class="summary">{{summary}}</span><span class="launch">{{label}} {{> arrow}}</span></span>
+  <span class="copy"><span class="title">{{name}}</span><span class="summary">{{#if homeSummary}}{{homeSummary}}{{else}}{{summary}}{{/if}}</span><span class="launch">{{label}} {{> arrow}}</span></span>
 </a>
 {{/each}}
 </div>
