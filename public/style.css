@@ -233,3 +233,14 @@ body,section,footer,.card,.tag,.summary,#about p,dialog,dialog ul,dialog a,.link
 
 #bay img.daylight{filter:saturate(1.21) brightness(1.07)}
 .sunrise-glints g{filter:drop-shadow(0 0 3px #ffad33)}
+
+#bay .headland{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:none}
+.headland path{transition:fill var(--fade)}
+.headland .ridge{fill:#19134d}
+.headland .rock{fill:#110e3c}
+.headland .rim{fill:#38205b}
+.headland .shore-lights{fill:#ffcd55}
+[data-theme=light] .headland .ridge{fill:#1945ab}
+[data-theme=light] .headland .rock{fill:#163c97}
+[data-theme=light] .headland .rim{fill:#3056aa}
+[data-theme=light] .headland .shore-lights{fill:transparent}
