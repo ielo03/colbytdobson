@@ -34,13 +34,6 @@ for (const [x,y,r] of [[1401,305,2],[1251,484,2],[1127,590,1],[925,614,1]]) {
   sky.fillRect(cx,cy,1,1)
 }
 
-// Short glints in the exposed water below the moon, between the deck and shore.
-for (const [x,y,width] of [[1198,766,4],[1206,772,3],[1193,778,6],[1201,784,4],
-  [1188,790,3],[1197,796,5],[1204,805,4],[1192,811,5],[1198,820,3]]) {
-  sky.fillStyle = '#fff1cb66'
-  sky.fillRect(nightX(x)-Math.floor(width/2),nightY(y),width,1)
-}
-
 // Both themes have the same tower positions. Draw the cable segments shared
 // by the two illustrations on their native pixel grid so they stay registered.
 const cables = document.querySelector('#bridge-cables').getContext('2d')
