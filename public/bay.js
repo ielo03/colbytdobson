@@ -36,13 +36,30 @@ for (const [x,y,r] of [[1401,305,2],[1251,484,2],[1127,590,1],[925,614,1]]) {
 
 // Short glints in the exposed water below the moon, between the deck and shore.
 for (const [x,y,width] of [[1198,766,4],[1206,772,3],[1193,778,6],[1201,784,4],
-  [1188,790,3],[1197,796,8],[1204,805,4],[1192,811,5],[1198,820,3]]) {
-  sky.fillStyle = '#fff1cb99'
+  [1188,790,3],[1197,796,5],[1204,805,4],[1192,811,5],[1198,820,3]]) {
+  sky.fillStyle = '#fff1cb66'
   sky.fillRect(nightX(x)-Math.floor(width/2),nightY(y),width,1)
 }
 
-// A faint cool reflection from the distant tower crown.
-sky.fillStyle = '#86dcf792'
-for (const [x,y,w] of [[258,742,3],[252,748,5],[261,754,2],[255,763,4],[250,772,3]]) {
-  sky.fillRect(nightX(x),nightY(y),w,1)
+// Both themes have the same tower positions. Draw the cable segments shared
+// by the two illustrations on their native pixel grid so they stay registered.
+const cables = document.querySelector('#bridge-cables').getContext('2d')
+function cable(x1,y1,x2,y2,width,highlight,shadow) {
+  const steps = Math.ceil(Math.max(Math.abs(x2-x1),Math.abs(y2-y1))/width)
+  for (const [offset,color] of [[width,shadow],[0,highlight]]) {
+    cables.fillStyle = color
+    for(let i=0;i<=steps;i++) {
+      const x = Math.round(x1+(x2-x1)*i/steps)
+      const y = Math.round(y1+(y2-y1)*i/steps)
+      cables.fillRect(x,y+offset,width+1,width)
+    }
+  }
 }
+
+// The back cable rises from the span toward the right saddle. The left
+// upright and top crossbeam occlude it except in the opening between them.
+cable(1446,251,1471,222,3,'#d64720','#6a1427')
+// The front cable descends toward the anchorage in front of the top beam.
+cable(1428,157,1550,211,3,'#fd612a','#6d1520')
+// The near cable crosses the face of the distant tower before the low point.
+cable(874,532,903,586,2,'#f45c2b','#601126')
