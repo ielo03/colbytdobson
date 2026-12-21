@@ -97,3 +97,34 @@ for (const [x,end] of [[1450,778],[1480,785],[1512,792],[1544,798],[1578,805],
 // This strand runs in front of the crossbeam and the opposite rail's hangers.
 cable(1428,157,1550,211,3,'#fd612a','#6d1520')
 cable(1550,211,1774,322,3,'#fd612a','#6d1520')
+
+// Tint only the blue land behind the bridge. Keep the ridgeline, shadows,
+// skyline and bridge details on the original pixel grid.
+const sunrise = document.querySelector('#bay img.daylight')
+function greenSlopes() {
+  const land = document.createElement('canvas')
+  land.className = 'daylight slopes'
+  land.width = 762
+  land.height = 100
+  const ctx = land.getContext('2d')
+  ctx.drawImage(sunrise,508,638,762,100,0,0,762,100)
+  const strip = ctx.getImageData(0,0,762,100)
+  const pixels = strip.data
+  for(let i=0;i<pixels.length;i+=4) {
+    const r=pixels[i], g=pixels[i+1], b=pixels[i+2]
+    const x=i/4%land.width+508
+    if(b<127 || b-g<48 || g-r<12 || (x>1150 && i/4>=land.width*90)) {
+      pixels[i+3]=0
+      continue
+    }
+    const light=Math.max(0,Math.min(1,(b-145)/54))
+    pixels[i]=28+67*light
+    pixels[i+1]=87+62*light
+    pixels[i+2]=102+28*light
+    pixels[i+3]=Math.min(220,(x-508)*1.4)
+  }
+  ctx.putImageData(strip,0,0)
+  sunrise.after(land)
+}
+if(sunrise.naturalWidth) greenSlopes()
+else sunrise.addEventListener('load',greenSlopes,{once:true})

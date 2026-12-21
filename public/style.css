@@ -240,7 +240,23 @@ body,section,footer,.card,.tag,.summary,#about p,dialog,dialog ul,dialog a,.link
 .headland .rock{fill:#110e3c}
 .headland .rim{fill:#38205b}
 .headland .shore-lights{fill:#ffcd55}
-[data-theme=light] .headland .ridge{fill:#1945ab}
-[data-theme=light] .headland .rock{fill:#163c97}
-[data-theme=light] .headland .rim{fill:#3056aa}
+[data-theme=light] .headland .ridge{fill:#215b63}
+[data-theme=light] .headland .rock{fill:#194963}
+[data-theme=light] .headland .rim{fill:#39756d}
 [data-theme=light] .headland .shore-lights{fill:transparent}
+
+#bay .coast{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:none}
+.coast stop{transition:stop-color var(--fade)}
+.coast .sky-edge{stop-color:#bb3590}
+.coast .sky-glow{stop-color:#e54c80}
+.coast .ocean-edge{stop-color:#642366}
+.coast .ocean{stop-color:#451966}
+.coast .waves{fill:#ffb797;opacity:.46}
+[data-theme=light] .coast .sky-edge{stop-color:#ffb270}
+[data-theme=light] .coast .sky-glow{stop-color:#ffe598}
+[data-theme=light] .coast .ocean-edge{stop-color:#6b9ed6}
+[data-theme=light] .coast .ocean{stop-color:#225dce}
+[data-theme=light] .coast .waves{fill:#ffeac6}
+#bay .slopes{position:absolute;left:28.63585%;top:71.92785%;width:42.95378%;height:11.27396%;image-rendering:pixelated;pointer-events:none}
+.coast .lamps{transition:opacity var(--fade)}
+[data-theme=light] .coast .lamps{opacity:0}
