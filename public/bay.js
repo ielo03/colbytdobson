@@ -19,3 +19,30 @@ for(const [x,y] of [[78,48],[301,83],[355,135],[567,60],[22,118]]){
   sky.fillRect(x-1,y,3,1)
   sky.fillRect(x,y-2,1,5)
 }
+
+// Pair the far cable markers with the lights on the nearer cable.
+// Positions are in the original night illustration's coordinates.
+const nightX = x => Math.round(x * stars.width / 1774)
+const nightY = y => Math.round(y * stars.height / 887)
+for (const [x,y,r] of [[1401,305,2],[1251,484,2],[1127,590,1],[925,614,1]]) {
+  const cx = nightX(x), cy = nightY(y)
+  sky.fillStyle = '#ff1f3960'
+  sky.fillRect(cx-r,cy-r,2*r+1,2*r+1)
+  sky.fillStyle = '#ff2137'
+  sky.fillRect(cx-1,cy-1,3,3)
+  sky.fillStyle = '#fff4da'
+  sky.fillRect(cx,cy,1,1)
+}
+
+// Short glints in the exposed water below the moon, between the deck and shore.
+for (const [x,y,width] of [[1198,766,4],[1206,772,3],[1193,778,6],[1201,784,4],
+  [1188,790,3],[1197,796,8],[1204,805,4],[1192,811,5],[1198,820,3]]) {
+  sky.fillStyle = '#fff1cb99'
+  sky.fillRect(nightX(x)-Math.floor(width/2),nightY(y),width,1)
+}
+
+// A faint cool reflection from the distant tower crown.
+sky.fillStyle = '#86dcf792'
+for (const [x,y,w] of [[258,742,3],[252,748,5],[261,754,2],[255,763,4],[250,772,3]]) {
+  sky.fillRect(nightX(x),nightY(y),w,1)
+}
